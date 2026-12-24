@@ -23,3 +23,43 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install --upgrade pip
 pip install -r requirements.txt
+
+
+
+## Données (AFHQ)
+
+Le dataset **AFHQ** (*Animal Faces-HQ*) n'est pas inclus dans le dépôt Git. Il doit être téléchargé localement et placé dans `data/afhq/`.
+
+### Option A — Téléchargement automatique (recommandé)
+
+```bash
+python3 -c "
+import kagglehub, shutil
+from pathlib import Path
+
+path = Path(kagglehub.dataset_download('andrewmvd/animal-faces'))
+dest = Path('data/afhq')
+dest.parent.mkdir(parents=True, exist_ok=True)
+shutil.copytree(path / 'afhq' if (path / 'afhq').exists() else path, dest, dirs_exist_ok=True)
+print('AFHQ prêt dans :', dest.resolve())
+"
+```
+
+### Option B — Téléchargement manuel
+
+1. Télécharger l'archive depuis Kaggle : `https://www.kaggle.com/datasets/andrewmvd/animal-faces`
+2. Extraire les dossiers `train/` et `val/` dans `data/afhq/`.
+
+### Arborescence attendue
+
+```text
+data/afhq/
+├── train/
+│   ├── cat/
+│   ├── dog/
+│   └── wild/
+└── val/
+    ├── cat/
+    ├── dog/
+    └── wild/
+```
