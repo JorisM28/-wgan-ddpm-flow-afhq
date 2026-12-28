@@ -61,6 +61,9 @@ DDPM_BETA_END = 0.02
 DDPM_LR = 2e-4
 DDPM_EPOCHS = 50
 EMA_DECAY = 0.999
+SAMPLE_EVERY = 5
+N_SAMPLES = 16
+
 
 
 # ============================================================
