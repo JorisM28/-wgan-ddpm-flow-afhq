@@ -40,8 +40,8 @@ def set_seed(seed: int = SEED) -> None:
 # ============================================================
 IMAGE_SIZE = 64
 IN_CHANNELS = 3
-BATCH_SIZE = 64
-NUM_WORKERS = 0  # 0 recommandé sur macOS / Jupyter ; modifiable sur Colab
+BATCH_SIZE = 128
+NUM_WORKERS = 2  # 0 recommandé sur macOS / Jupyter ; modifiable sur Colab
 SUBSET_SIZES = [500, 2000, None]  # None = dataset complet
 
 
@@ -59,9 +59,9 @@ DDPM_T = 1000
 DDPM_BETA_START = 1e-4
 DDPM_BETA_END = 0.02
 DDPM_LR = 2e-4
-DDPM_EPOCHS = 50
+DDPM_EPOCHS = 100
 EMA_DECAY = 0.999
-SAMPLE_EVERY = 5
+SAMPLE_EVERY = 10
 N_SAMPLES = 16
 
 

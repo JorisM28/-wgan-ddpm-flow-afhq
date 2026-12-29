@@ -36,12 +36,13 @@ def get_dataloaders(data_dir, img_size=64, batch_size=64, max_samples=None, seed
     pin_memory = torch.cuda.is_available()
 
     train_loader = DataLoader(
-        train_dataset,
-        batch_size=batch_size,
-        shuffle=True,
-        drop_last=True,
-        num_workers=num_workers,
-        pin_memory=pin_memory,
+      train_dataset,
+      batch_size=batch_size,
+      shuffle=True,
+      drop_last=True,
+      num_workers=num_workers,
+      pin_memory=pin_memory,
+      persistent_workers=(num_workers > 0),
     )
     val_loader = DataLoader(
         val_dataset,
@@ -50,6 +51,7 @@ def get_dataloaders(data_dir, img_size=64, batch_size=64, max_samples=None, seed
         drop_last=False,
         num_workers=num_workers,
         pin_memory=pin_memory,
+        persistent_workers=(num_workers>0)  
     )
 
     return train_loader, val_loader
