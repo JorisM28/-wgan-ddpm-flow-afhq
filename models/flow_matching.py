@@ -10,9 +10,6 @@ from tqdm import tqdm
 
 from src.config import (
     BASE_CH,
-    DDPM_BETA_END,
-    DDPM_BETA_START,
-    DDPM_T,
     IN_CHANNELS,
     TIME_DIM,
 )
@@ -205,3 +202,18 @@ class FlowMatching(nn.Module):
             x_t = self.flow(t, x_t, dt)
         return x_t
 
+
+
+def get_flow_model(
+    in_ch=IN_CHANNELS,
+    base_ch=BASE_CH,
+    ch_mult=(1, 2, 4),
+    time_emb_dim=TIME_DIM,
+):
+    unet = LightUNet(
+        in_ch=in_ch,
+        base_ch=base_ch,
+        ch_mult=ch_mult,
+        time_emb_dim=time_emb_dim,
+    )
+    return FlowMatching(model=unet)
