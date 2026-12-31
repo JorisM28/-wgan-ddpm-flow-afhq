@@ -169,14 +169,11 @@ class FlowMatching(nn.Module):
 
     def noising(self, time, clean, noise=None):
         x_1 = clean
-        x_0 = noise
-        if noise is None: 
-            noise = torch.randn_like(clean)
-        else :
-            noise = noise
+        x_0 = torch.randn_like(clean) if noise is None else noise
 
         t = time.view(-1, 1, 1, 1)
-        x_t = (1.0 - t) * x_1 + t * x_0
+
+        x_t = (1.0 - t) * x_0 + t * x_1
         return x_t
 
     def flow(self, t, x_t, dt):
